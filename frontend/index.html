@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Email Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">AI Email Assistant</p>
+        <h1>Summarize emails, detect urgency, and draft a safe reply.</h1>
+        <p class="lede">
+          Plain HTML, CSS, and JavaScript frontend connected to a FastAPI backend
+          using OpenRouter GPT-5 Nano with low temperature.
+        </p>
+      </section>
+
+      <section class="layout">
+        <form id="email-form" class="panel">
+          <label class="field">
+            <span>Subject</span>
+            <input
+              id="subject"
+              name="subject"
+              maxlength="200"
+              placeholder="Email subject"
+              value="Urgent: Renewal approval needed"
+            />
+          </label>
+
+          <label class="field">
+            <span>Email text</span>
+            <textarea
+              id="emailText"
+              name="emailText"
+              rows="14"
+              placeholder="Paste the email body here"
+            >Hi team,
+
+Our enterprise renewal is due this Friday, and finance needs approval today to avoid service interruption. Please confirm whether we should proceed with the updated quote and send back the signed document before 4 PM.
+
+Thanks,
+Nina</textarea>
+          </label>
+
+          <div class="actions">
+            <button id="submit-button" type="submit">Analyze Email</button>
+          </div>
+
+          <p id="error-message" class="message error hidden"></p>
+        </form>
+
+        <section class="panel result-panel">
+          <h2>Results</h2>
+          <p id="placeholder" class="placeholder">
+            Run an analysis to see the summary, urgency level, and reply suggestion.
+          </p>
+
+          <div id="result" class="result hidden">
+            <div class="result-block">
+              <h3>Summary</h3>
+              <p id="summary"></p>
+            </div>
+
+            <div class="result-grid">
+              <div class="chip-card">
+                <h3>Urgency</h3>
+                <span id="urgency" class="urgency"></span>
+              </div>
+
+              <div class="chip-card">
+                <h3>Human Review</h3>
+                <span id="human-review" class="flag"></span>
+              </div>
+            </div>
+
+            <div class="result-block">
+              <h3>Urgency Reason</h3>
+              <p id="urgencyReason"></p>
+            </div>
+
+            <div class="result-block">
+              <h3>Reply Suggestion</h3>
+              <p id="replySuggestion"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
